@@ -13,6 +13,18 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  #Use latest kernel.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # Automatic Nix store optimisation.
+  nix.settings.auto-optimise-store = true;
+
+  # Automatic garbage collection.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 7d";
+  };
 
   networking.hostName = "nixosprace"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.

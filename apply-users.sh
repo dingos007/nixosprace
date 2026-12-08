@@ -1,4 +1,2 @@
 #!/bin/sh
-pushd ~/.dotfiles
-home-manager switch -f ./users/dingo/home.nix
-popd
+home-manager switch -f /home/dingo/.dotfiles/users/dingo/home.nix
