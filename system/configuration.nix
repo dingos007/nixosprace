@@ -148,6 +148,7 @@ services.openssh.settings.PubkeyAuthentication = true;
 
 users.users.dingo.openssh.authorizedKeys.keys = [
   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIMMtApgL0Cn4NwJ6+lVLNMDZA/1SYT9X0mdWkkFaeN8 dingos@seznam.cz"
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGVnq30J2q65EULGp68E4shuV8MLMDmB/vaj/Kwmurti android"
 ];
 
  # Install firefox.
