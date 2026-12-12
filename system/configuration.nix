@@ -36,6 +36,13 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
+  
+  #enable bluetooth
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+
+
+
   # Set your time zone.
   time.timeZone = "Europe/Prague";
 
@@ -136,6 +143,12 @@ programs.bash = {
   '';
 };   
 
+# SSH public key authentication
+services.openssh.settings.PubkeyAuthentication = true;
+
+users.users.dingo.openssh.authorizedKeys.keys = [
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIMMtApgL0Cn4NwJ6+lVLNMDZA/1SYT9X0mdWkkFaeN8 dingos@seznam.cz"
+];
 
  # Install firefox.
   programs.firefox.enable = true;
@@ -148,6 +161,21 @@ programs.bash = {
   environment.systemPackages = with pkgs; [
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
   #  wget
+  powertop
+  usbutils
+  pciutils
+  amdgpu_top
+  iftop
+  bmon
+  atop
+  iotop
+  bottom
+  lm_sensors
+  bandwhich
+  fastfetch
+  duf
+  glances
+  ncdu
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
